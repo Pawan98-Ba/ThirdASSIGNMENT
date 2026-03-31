@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HamroThau – Navigation Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:  #1a3c2e;
+      --moss:    #2d6a4f;
+      --leaf:    #52b788;
+      --sand:    #e9c46a;
+      --mist:    #f0f4ef;
+      --bark:    #5c4033;
+      --white:   #ffffff;
+      --shadow:  rgba(26,60,46,.22);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(145deg, #c8e6cc 0%, #a8dadc 60%, #d4edda 100%);
+      min-height: 100vh;
+    }
+
+
+    .navbar {
+      width: 100%;
+      background: var(--forest);
+      box-shadow: 0 4px 28px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-size: 120px 120px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── TOP STRIP ─────────────────────────── */
+    .nav-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 40px;
+      border-bottom: 1px solid rgba(82,183,136,.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-top-label {
+      font-size: 10.5px;
+      color: var(--leaf);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-right: 6px;
+      opacity: .7;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(82,183,136,.3);
+      color: var(--leaf);
+      text-decoration: none;
+      transition: background .25s, border-color .25s, transform .2s, color .25s;
+    }
+    .social-icon:hover {
+      background: var(--leaf);
+      border-color: var(--leaf);
+      color: var(--forest);
+      transform: translateY(-2px) scale(1.12);
+    }
+    .social-icon svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── BOTTOM STRIP ──────────────────────── */
+    .nav-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── BRAND ─────────────────────────────── */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-icon { width: 46px; height: 46px; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--sand);
+      letter-spacing: .02em;
+    }
+    .brand-text .tagline {
+      font-size: 10px; color: var(--leaf);
+      letter-spacing: .13em; text-transform: uppercase; opacity: .8;
+    }
+
+    /* ── DESKTOP LINKS ─────────────────────── */
+    .nav-links {
+      display: flex; align-items: center;
+      gap: 4px; list-style: none;
+    }
+    .nav-links li { display: flex; align-items: center; }
+    .nav-links .divider { font-size: 13px; opacity: .3; pointer-events: none; margin: 0 2px; }
+    .nav-links a {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600; font-size: 14px;
+      color: var(--mist); text-decoration: none;
+      padding: 8px 18px; border-radius: 24px;
+      letter-spacing: .04em; position: relative;
+      transition: color .25s, background .25s;
+      white-space: nowrap;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 5px; left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 55%; height: 2px;
+      background: var(--sand); border-radius: 2px;
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-links a:hover { color: var(--sand); background: rgba(82,183,136,.12); }
+    .nav-links a:hover::after { transform: translateX(-50%) scaleX(1); }
+    .nav-links a.active { color: var(--forest); background: var(--sand); }
+    .nav-links a.active::after { display: none; }
+
+    /* ── HAMBURGER ─────────────────────────── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      padding: 6px; cursor: pointer;
+      border: 1.5px solid rgba(82,183,136,.3);
+      border-radius: 8px;
+      background: transparent;
+      transition: background .2s, border-color .2s;
+      flex-shrink: 0;
+    }
+    .hamburger:hover { background: rgba(82,183,136,.1); border-color: var(--leaf); }
+    .hamburger span {
+      display: block; height: 2px; border-radius: 2px;
+      background: var(--leaf);
+      transition: transform .35s cubic-bezier(.4,0,.2,1), opacity .25s, width .3s;
+      transform-origin: center;
+    }
+    .hamburger span:nth-child(1) { width: 100%; }
+    .hamburger span:nth-child(2) { width: 70%; }
+    .hamburger span:nth-child(3) { width: 100%; }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); width: 100%; }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); width: 100%; }
+
+    /* ── MOBILE DRAWER ─────────────────────── */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #122b20;
+      border-top: 1px solid rgba(82,183,136,.15);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .45s cubic-bezier(.4,0,.2,1);
+      position: relative; z-index: 1;
+    }
+    .mobile-menu.open { max-height: 400px; }
+
+    .mobile-menu a {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600; font-size: 15px;
+      color: var(--mist); text-decoration: none;
+      padding: 14px 32px;
+      letter-spacing: .04em;
+      display: flex; align-items: center; gap: 10px;
+      border-left: 3px solid transparent;
+      transition: background .2s, color .2s, border-color .2s, padding-left .25s;
+    }
+    .mobile-menu a:hover {
+      background: rgba(82,183,136,.1);
+      color: var(--sand);
+      border-left-color: var(--leaf);
+      padding-left: 40px;
+    }
+    .mobile-menu a.active {
+      color: var(--sand);
+      border-left-color: var(--sand);
+      background: rgba(233,196,106,.08);
+    }
+    .mobile-menu a .icon { font-size: 16px; }
+
+    .mobile-divider {
+      height: 1px;
+      background: rgba(82,183,136,.12);
+      margin: 6px 32px;
+    }
+
+    .mobile-socials {
+      display: flex; align-items: center;
+      gap: 10px; padding: 12px 32px 18px;
+    }
+    .mobile-socials .label {
+      font-size: 10px; color: var(--leaf);
+      letter-spacing: .1em; text-transform: uppercase;
+      opacity: .65; margin-right: 4px;
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ════════════════════════════════════════ */
+    @media (max-width: 860px) {
+      .nav-bottom { padding: 10px 24px; }
+      .nav-top    { padding: 6px 24px; }
+      .nav-links a { font-size: 13px; padding: 7px 13px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-top        { padding: 5px 20px; }
+      .nav-top-label  { display: none; }
+      .nav-bottom     { padding: 10px 20px; }
+      .nav-links      { display: none; }
+      .hamburger      { display: flex; }
+      .mobile-menu    { display: flex; }
+      .brand-text .title   { font-size: 19px; }
+      .brand-text .tagline { font-size: 9px; }
+      .brand-icon          { width: 38px; height: 38px; }
+    }
+
+    @media (max-width: 360px) {
+      .brand-text .tagline { display: none; }
+      .brand-text .title   { font-size: 17px; }
+    }
+
+    /* ════════════════════════════════════════
+       DEMO HERO
+    ════════════════════════════════════════ */
+    .hero {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: clamp(48px, 10vw, 100px) 24px 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--forest); color: var(--sand);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 6vw, 60px);
+      color: var(--forest); margin-bottom: 14px; line-height: 1.2;
+    }
+    .hero p {
+      max-width: 500px; color: var(--moss);
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.75; opacity: .85;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+
+    <!-- TOP: socials -->
+    <div class="nav-top">
+      <span class="nav-top-label">Follow Us</span>
+      <a class="social-icon" href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a class="social-icon" href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--forest)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--forest)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <a class="social-icon" href="#" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+
+    <!-- BOTTOM: brand + links + hamburger -->
+    <div class="nav-bottom">
+      <a class="brand" href="#">
+        
+        <div class="brand-text">
+          <span class="title">HamroThau</span>
+          <span class="tagline">Explore Nepal's Beauty</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links">
+        <li><a href="#" class="active">Explore</a></li>
+        <li><a href="#">About Us</a></li>
+  
+        <li><a href="#">Recommendation</a></li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile slide-down menu -->
+    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+      <a href="#" class="active"><span class="icon">🗺️</span> Explore</a>
+      <a href="#"> About Us</a>
+      <a href="#"> Recommendation</a>
+      <div class="mobile-divider"></div>
+      <div class="mobile-socials">
+        <span class="label">Find us</span>
+        <a class="social-icon" href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a class="social-icon" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--forest)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--forest)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a class="social-icon" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </nav>
+
+  <section class="hero">
+    
+    <h1>Discover the Heart<br>of Nepal</h1>
+    <p>HamroThau connects you with the most breathtaking destinations, hidden trails, and cultural gems across Nepal — crafted for every kind of traveller.</p>
+  </section>
+
+  <script>
+    const btn  = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+
+    btn.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+
+</body>
+</html>
